@@ -43,39 +43,19 @@ pub(crate) extern "C" fn is_point_in_polygon(
                     /// intersection of line segment from vertices and line segment from given point
                     let s: f64 = x1 + (x2 - x1) * ((y - y1) / (y2 - y1));
                     if s <= x {
-                        {
-                            let __p = &mut number_of_intersections;
-                            let __t = *__p;
-                            *__p += 1;
-                            __t
-                        };
+                        number_of_intersections += 1;
                         if x == x1 && y == y1 {
                             /// if the point is at the vertex, then we need to reduce one count
-                            {
-                                let __p = &mut number_of_intersections;
-                                let __t = *__p;
-                                *__p -= 1;
-                                __t
-                            };
+                            (number_of_intersections -= 1);
                         } else if s == x1 && y == y1 {
                             /// if the intersection is at a vertex, then we need to reduce one count
-                            {
-                                let __p = &mut number_of_intersections;
-                                let __t = *__p;
-                                *__p -= 1;
-                                __t
-                            };
+                            (number_of_intersections -= 1);
                         }
                     }
                 }
                 break '__c0;
             }
-            {
-                let __p = &mut i;
-                let __t = *__p;
-                *__p = (*__p).wrapping_add(1);
-                __t
-            };
+            i = i.wrapping_add(1);
         }
     }
     return number_of_intersections % 2 == 1;
